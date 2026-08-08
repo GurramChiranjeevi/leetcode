@@ -8,59 +8,21 @@ const romanToIntegerMapping = {
     "M": 1000,
 };
 
-const processBatch = (batch) => {
-    if (batch in romanToIntegerMapping) {
-        return romanToIntegerMapping[batch];
-    }
-
-    let integer = romanToIntegerMapping[batch[0]];
-    let pointer = 1; //M,CM,XC,IV
-
-    while (pointer < batch.length) {
-        const left = romanToIntegerMapping[batch[pointer - 1]];
-        const right = romanToIntegerMapping[batch[pointer]];
-        if (left < right) {
-            integer = romanToIntegerMapping[batch[pointer]] - integer;
-        } else {
-            integer += romanToIntegerMapping[batch[pointer]];
-        }
-        pointer++;
-    }
-
-    return integer;
-};
-
-const divideBatches = (romanNumber) => {
-    const batches = [];
-    let i = 0;
-    while (i < romanNumber.length) {
-        if (
-            romanToIntegerMapping[romanNumber.at(i)] <
-                romanToIntegerMapping[romanNumber.at(i + 1)]
-        ) {
-            batches.push(romanNumber.slice(i, i + 2));
-            i += 2;
-        } else {
-            batches.push(romanNumber.slice(i, i + 1));
-            i++;
-        }
-    }
-
-    return batches;
-
-};
-
 const romanToInteger = (romanNumber) => {
     if (romanNumber in romanToIntegerMapping) {
         return romanToIntegerMapping[romanNumber];
     }
+    let sum = 0;
 
-    const batches = divideBatches(romanNumber);
-    return batches.map((batch) => processBatch(batch)).reduce(
-        (a, b) => a + b,
-        0,
-    );
+    for(let i = 0; i < romanNumber.length; i++) {
+        if(romanToIntegerMapping[romanNumber.at(i)] < romanToIntegerMapping[romanNumber.at(i + 1)]) {
+            sum = sum - romanToIntegerMapping[romanNumber.at(i)];
+        } else {
+            sum = sum + romanToIntegerMapping[romanNumber.at(i)];
+        }
+    }
 
+    return sum;
 };
 
 const testRomanToInteger = () => {
